@@ -1,10 +1,3 @@
-//
-//  WingsSocietyApp.swift
-//  WingsSociety
-//
-//  Created by Stephanie Bang on 1/31/26.
-//
-
 import SwiftUI
 import SwiftData
 
@@ -12,7 +5,9 @@ import SwiftData
 struct WingsSocietyApp: App {
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
-            Item.self,
+            User.self,
+            Post.self,
+            Product.self,
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
@@ -22,6 +17,31 @@ struct WingsSocietyApp: App {
             fatalError("Could not create ModelContainer: \(error)")
         }
     }()
+
+    init() {
+        #if canImport(UIKit)
+        let appearance = UINavigationBarAppearance()
+        appearance.configureWithDefaultBackground()
+
+        let titleColor = UIColor(red: 0x3C/255, green: 0x3C/255, blue: 0x43/255, alpha: 1)
+
+        if let headerFont = UIFont(name: "BacasimeAntique-Regular", size: 17) {
+            appearance.titleTextAttributes = [
+                .foregroundColor: titleColor,
+                .font: headerFont
+            ]
+        }
+        if let largeHeaderFont = UIFont(name: "BacasimeAntique-Regular", size: 34) {
+            appearance.largeTitleTextAttributes = [
+                .foregroundColor: titleColor,
+                .font: largeHeaderFont
+            ]
+        }
+
+        UINavigationBar.appearance().standardAppearance = appearance
+        UINavigationBar.appearance().scrollEdgeAppearance = appearance
+        #endif
+    }
 
     var body: some Scene {
         WindowGroup {
